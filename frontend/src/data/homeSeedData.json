@@ -1,0 +1,210 @@
+{
+  "restaurants": [
+    {
+      "name": "Chillox",
+      "imageKey": "chillox",
+      "rating": 4.8,
+      "deliveryTime": "25 min",
+      "description": "Smash burgers, fried chicken, and late-night favorites."
+    },
+    {
+      "name": "Pizza Forever",
+      "imageKey": "pizzaForever",
+      "rating": 4.7,
+      "deliveryTime": "30 min",
+      "description": "Thin-crust pizzas, wings, and comfort meals."
+    },
+    {
+      "name": "Pizza Tong",
+      "imageKey": "pizzaTong",
+      "rating": 4.5,
+      "deliveryTime": "28 min",
+      "description": "Everyday pizza favorites for quick cravings."
+    },
+    {
+      "name": "Tehari Ghor",
+      "imageKey": "tehariGhor",
+      "rating": 4.9,
+      "deliveryTime": "35 min",
+      "description": "Signature tehari, kacchi, and rice platters."
+    }
+  ],
+  "foodItems": [
+    {
+      "restaurantName": "Chillox",
+      "name": "Giganto Beef Burger",
+      "description": "Juicy beef patty with cheddar, onion, and house sauce.",
+      "price": 12.99,
+      "imageKey": "gigantoBeefBurger",
+      "category": "Burgers",
+      "rating": 4.9,
+      "isAvailable": true,
+      "isVegetarian": false
+    },
+    {
+      "restaurantName": "Chillox",
+      "name": "Beef Cheese Blast Burger",
+      "description": "Double cheese layered over a smoky beef patty.",
+      "price": 11.99,
+      "imageKey": "beefCheeseBlastBurger",
+      "category": "Burgers",
+      "rating": 4.8,
+      "isAvailable": true,
+      "isVegetarian": false
+    },
+    {
+      "restaurantName": "Chillox",
+      "name": "Crispy Chicken Burger",
+      "description": "Crunchy chicken fillet with spicy mayo and slaw.",
+      "price": 9.99,
+      "imageKey": "crispyChickenBurger",
+      "category": "Burgers",
+      "rating": 4.7,
+      "isAvailable": true,
+      "isVegetarian": false
+    },
+    {
+      "restaurantName": "Chillox",
+      "name": "Fried Chicken",
+      "description": "Golden fried chicken with a seasoned crispy coating.",
+      "price": 8.49,
+      "imageKey": "friedChicken",
+      "category": "Chicken",
+      "rating": 4.8,
+      "isAvailable": true,
+      "isVegetarian": false
+    },
+    {
+      "restaurantName": "Chillox",
+      "name": "French Fries",
+      "description": "Lightly salted fries served hot and crispy.",
+      "price": 3.99,
+      "imageKey": "frenchFries",
+      "category": "Sides",
+      "rating": 4.6,
+      "isAvailable": true,
+      "isVegetarian": true
+    },
+    {
+      "restaurantName": "Chillox",
+      "name": "Choco Fudge",
+      "description": "Rich chocolate dessert with a soft fudgy center.",
+      "price": 5.49,
+      "imageKey": "chocoFudge",
+      "category": "Desserts",
+      "rating": 4.9,
+      "isAvailable": true,
+      "isVegetarian": true
+    },
+    {
+      "restaurantName": "Pizza Forever",
+      "name": "BBQ Pizza",
+      "description": "Smoky barbecue sauce with cheese and chicken topping.",
+      "price": 13.99,
+      "imageKey": "bbqPizza",
+      "category": "Pizza",
+      "rating": 4.8,
+      "isAvailable": true,
+      "isVegetarian": false
+    },
+    {
+      "restaurantName": "Pizza Forever",
+      "name": "Half Chappar Pizza",
+      "description": "Cheesy half-and-half pizza with bold toppings.",
+      "price": 14.49,
+      "imageKey": "halfChapparPizza",
+      "category": "Pizza",
+      "rating": 4.7,
+      "isAvailable": true,
+      "isVegetarian": false
+    },
+    {
+      "restaurantName": "Pizza Forever",
+      "name": "Naga Blast Pizza",
+      "description": "Spicy naga flavored pizza for heat lovers.",
+      "price": 14.99,
+      "imageKey": "nagaBlastPizza",
+      "category": "Pizza",
+      "rating": 4.6,
+      "isAvailable": true,
+      "isVegetarian": false
+    },
+    {
+      "restaurantName": "Pizza Forever",
+      "name": "Thai Fried Chicken Meal",
+      "description": "Fried chicken served with a Thai-inspired sauce combo.",
+      "price": 15.99,
+      "imageKey": "thaiFriedChickenMeal",
+      "category": "Meals",
+      "rating": 4.7,
+      "isAvailable": true,
+      "isVegetarian": false
+    },
+    {
+      "restaurantName": "Pizza Forever",
+      "name": "Thai Chowmein",
+      "description": "Stir-fried noodles with a sweet and savory glaze.",
+      "price": 10.49,
+      "imageKey": "thaiChowmein",
+      "category": "Meals",
+      "rating": 4.5,
+      "isAvailable": true,
+      "isVegetarian": true
+    },
+    {
+      "restaurantName": "Pizza Forever",
+      "name": "Chicken Wings",
+      "description": "Crispy wings tossed in a tangy house sauce.",
+      "price": 9.49,
+      "imageKey": "chickenWings",
+      "category": "Chicken",
+      "rating": 4.6,
+      "isAvailable": true,
+      "isVegetarian": false
+    },
+    {
+      "restaurantName": "Tehari Ghor",
+      "name": "Beef Tehari",
+      "description": "Fragrant beef tehari with rich masala and rice.",
+      "price": 9.99,
+      "imageKey": "beefTehari",
+      "category": "Rice",
+      "rating": 4.9,
+      "isAvailable": true,
+      "isVegetarian": false
+    },
+    {
+      "restaurantName": "Tehari Ghor",
+      "name": "Mutton Kacchi",
+      "description": "Slow-cooked kacchi with tender mutton and aromatic rice.",
+      "price": 14.99,
+      "imageKey": "muttonKacchi",
+      "category": "Rice",
+      "rating": 4.8,
+      "isAvailable": true,
+      "isVegetarian": false
+    },
+    {
+      "restaurantName": "Tehari Ghor",
+      "name": "Mutton Kacchi Biryani",
+      "description": "Layered biryani with mutton, spices, and saffron rice.",
+      "price": 15.49,
+      "imageKey": "muttonKacchiBiryani",
+      "category": "Rice",
+      "rating": 4.7,
+      "isAvailable": true,
+      "isVegetarian": false
+    },
+    {
+      "restaurantName": "Tehari Ghor",
+      "name": "Shahi Morog Polao",
+      "description": "Royal chicken polao with fragrant rice and spices.",
+      "price": 12.49,
+      "imageKey": "shahiMorogPolao",
+      "category": "Meals",
+      "rating": 4.8,
+      "isAvailable": true,
+      "isVegetarian": false
+    }
+  ]
+}

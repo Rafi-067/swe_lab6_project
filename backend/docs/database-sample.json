@@ -1,0 +1,53 @@
+{
+  "_note": "Illustrative example only. Replace sample IDs with existing database IDs; timestamps and generated IDs are normally created by Prisma.",
+  "createOrderRequest": {
+    "items": [
+      {
+        "foodItemId": "sample-food-item-id",
+        "quantity": 2
+      }
+    ],
+    "deliveryAddress": "Sample delivery address",
+    "paymentMethod": "CASH_ON_DELIVERY"
+  },
+  "storedRecords": {
+    "restaurant": {
+      "id": "sample-restaurant-id",
+      "name": "Chillox",
+      "image": "chillox",
+      "description": "Burgers and comfort food.",
+      "status": "APPROVED",
+      "rating": 4.8,
+      "deliveryTime": "25 min"
+    },
+    "foodItem": {
+      "id": "sample-food-item-id",
+      "restaurantId": "sample-restaurant-id",
+      "name": "Giganto Beef Burger",
+      "description": "Beef burger with cheddar and house sauce.",
+      "price": 12.99,
+      "image": "gigantoBeefBurger",
+      "rating": 4.9,
+      "category": "Burgers",
+      "isAvailable": true,
+      "quantity": 8
+    },
+    "order": {
+      "id": "sample-order-id",
+      "userId": "sample-existing-user-id",
+      "riderId": null,
+      "totalPrice": 25.98,
+      "status": "PENDING",
+      "paymentMethod": "CASH_ON_DELIVERY",
+      "deliveryAddress": "Sample delivery address",
+      "createdAt": "2026-06-07T12:00:00.000Z"
+    },
+    "orderItem": {
+      "id": "sample-order-item-id",
+      "orderId": "sample-order-id",
+      "foodItemId": "sample-food-item-id",
+      "quantity": 2,
+      "price": 12.99
+    }
+  }
+}

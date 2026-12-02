@@ -1,0 +1,5 @@
+ALTER TABLE "User" ADD COLUMN "isBlocked" BOOLEAN NOT NULL DEFAULT false;
+
+ALTER TABLE "Restaurant" ADD COLUMN "status" TEXT NOT NULL DEFAULT 'PENDING';
+
+UPDATE "Restaurant" SET "status" = 'APPROVED';

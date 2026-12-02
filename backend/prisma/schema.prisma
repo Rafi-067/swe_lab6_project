@@ -1,0 +1,169 @@
+// This is your Prisma schema file
+
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client-js"
+  engineType = "binary"
+}
+
+// --- Enums ---
+
+enum Role {
+  USER
+  RESTAURANT_OWNER
+  DELIVERY_PARTNER
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CASH_ON_DELIVERY
+  ONLINE_PAYMENT
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ReviewTargetType {
+  RESTAURANT
+  FOOD
+}
+
+enum RestaurantStatus {
+  PENDING
+  APPROVED
+  SUSPENDED
+}
+
+// --- Models ---
+
+model User {
+  id                     String  @id @default(uuid())
+  name                   String
+  email                  String  @unique
+  password               String
+  role                   Role    @default(USER)
+  isBlocked              Boolean @default(false)
+  address                String?
+  phone                  String?
+  passwordResetToken     String?
+  passwordResetExpires   DateTime?
+  createdAt              DateTime @default(now())
+  orders                 Order[]
+  reviews                Review[]
+}
+
+model Restaurant {
+  id           String     @id @default(uuid())
+  name         String
+  image        String?
+  description  String?
+  status       RestaurantStatus @default(PENDING)
+  rating       Float      @default(0.0)
+  deliveryTime String?
+  foodItems    FoodItem[]
+  reviews      Review[]
+}
+
+model FoodItem {
+  id           String      @id @default(uuid())
+  restaurantId String
+  restaurant   Restaurant  @relation(fields: [restaurantId], references: [id])
+  name         String
+  description  String?
+  price        Float
+  image        String?
+  rating       Float       @default(0.0)
+  category     String?
+  isAvailable  Boolean     @default(true)
+  quantity     Int         @default(0)
+  orderItems   OrderItem[]
+  reviews      Review[]
+}
+
+model Order {
+  id              String         @id @default(uuid())
+  userId          String
+  user            User           @relation(fields: [userId], references: [id])
+  riderId         String?
+  rider           Rider?         @relation(fields: [riderId], references: [id])
+  totalPrice      Float
+  status          OrderStatus    @default(PENDING)
+  paymentMethod   PaymentMethod  @default(CASH_ON_DELIVERY)
+  deliveryAddress String
+  createdAt       DateTime       @default(now())
+  orderItems      OrderItem[]
+  returnRequest   ReturnRequest?
+}
+
+model Rider {
+  id        String   @id @default(uuid())
+  name      String
+  phone     String?
+  vehicle   String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  orders    Order[]
+}
+
+model OrderItem {
+  id         String   @id @default(uuid())
+  orderId    String
+  order      Order    @relation(fields: [orderId], references: [id])
+  foodItemId String
+  foodItem   FoodItem @relation(fields: [foodItemId], references: [id])
+  quantity   Int
+  price      Float    // Price at the time of purchase
+}
+
+model ReturnRequest {
+  id      String        @id @default(uuid())
+  orderId String        @unique
+  order   Order         @relation(fields: [orderId], references: [id])
+  reason  String
+  status  RequestStatus @default(PENDING)
+}
+
+model Review {
+  id           String           @id @default(uuid())
+  userId       String
+  user         User             @relation(fields: [userId], references: [id])
+  restaurantId String
+  restaurant   Restaurant       @relation(fields: [restaurantId], references: [id])
+  foodItemId   String?
+  foodItem     FoodItem?        @relation(fields: [foodItemId], references: [id])
+  type         ReviewTargetType
+  rating       Int
+  comment      String?
+  photos       String?
+  createdAt    DateTime         @default(now())
+
+  @@index([restaurantId])
+  @@index([foodItemId])
+  @@index([userId])
+}
+
+model Offer {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  discountPercentage Float
+  foodItemId  String?
+  restaurantId String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  expiresAt   DateTime?
+}

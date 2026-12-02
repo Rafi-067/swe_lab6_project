@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1190" viewBox="0 0 1500 1190">
+  <defs>
+    <style>
+      text { font-family: 'Times New Roman', Times, serif; fill: #111; }
+      .title { font-size: 29px; font-weight: bold; }
+      .subtitle { font-size: 16px; }
+      .class-title { font-size: 18px; font-weight: bold; }
+      .field { font-size: 14px; }
+      .box { fill: #fff; stroke: #111; stroke-width: 2; }
+      .divider { stroke: #111; stroke-width: 1.5; }
+      .assoc { fill: none; stroke: #111; stroke-width: 1.7; }
+      .card { font-size: 14px; font-style: italic; }
+      .note { font-size: 14px; }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8" fill="none" stroke="#111" stroke-width="1.2"/>
+    </marker>
+  </defs>
+  <rect width="1500" height="1190" fill="#fff"/>
+  <text x="750" y="42" text-anchor="middle" class="title">Food Delivery System — UML Class Diagram</text>
+  <text x="750" y="68" text-anchor="middle" class="subtitle">Core database classes and relationships (based on the project’s Prisma schema)</text>
+
+  <!-- Relationship connectors, behind class boxes -->
+  <path class="assoc" d="M355 180 H470"/><text class="card" x="367" y="169">1</text><text class="card" x="448" y="169">0..*</text>
+  <path class="assoc" d="M355 254 H417 V352 H470"/><text class="card" x="365" y="246">1</text><text class="card" x="446" y="343">0..*</text>
+  <path class="assoc" d="M655 180 H770"/><text class="card" x="667" y="169">1</text><text class="card" x="747" y="169">0..*</text>
+  <path class="assoc" d="M955 180 H1070"/><text class="card" x="966" y="169">1</text><text class="card" x="1047" y="169">0..*</text>
+  <path class="assoc" d="M355 254 H405 V565 H470"/><text class="card" x="366" y="270">1</text><text class="card" x="447" y="555">0..*</text>
+  <path class="assoc" d="M655 352 H690 V565 H770"/><text class="card" x="666" y="343">1</text><text class="card" x="746" y="555">0..*</text>
+  <path class="assoc" d="M955 352 H995 V565 H1070"/><text class="card" x="965" y="343">1</text><text class="card" x="1046" y="555">0..*</text>
+  <path class="assoc" d="M920 648 V760 H920 V840"/><text class="card" x="929" y="676">1</text><text class="card" x="929" y="827">0..1</text>
+  <path class="assoc" d="M1265 250 V350 H1282 V840"/><text class="card" x="1272" y="270">0..1</text><text class="card" x="1289" y="827">0..*</text>
+  <path class="assoc" d="M545 428 V745 H395 V840"/><text class="card" x="552" y="448">1</text><text class="card" x="403" y="827">0..*</text>
+
+  <!-- User -->
+  <g transform="translate(55 105)"><rect class="box" width="300" height="190"/><line class="divider" x1="0" y1="36" x2="300" y2="36"/>
+    <text class="class-title" x="150" y="25" text-anchor="middle">User</text>
+    <text class="field" x="12" y="59">+ id: String {PK}</text><text class="field" x="12" y="80">+ name: String</text><text class="field" x="12" y="101">+ email: String {unique}</text><text class="field" x="12" y="122">+ password: String</text><text class="field" x="12" y="143">+ role: Role</text><text class="field" x="12" y="164">+ address: String?</text><text class="field" x="12" y="185">+ phone: String?</text>
+  </g>
+  <!-- Order -->
+  <g transform="translate(470 105)"><rect class="box" width="300" height="190"/><line class="divider" x1="0" y1="36" x2="300" y2="36"/>
+    <text class="class-title" x="150" y="25" text-anchor="middle">Order</text>
+    <text class="field" x="12" y="59">+ id: String {PK}</text><text class="field" x="12" y="80">+ userId: String {FK}</text><text class="field" x="12" y="101">+ riderId: String? {FK}</text><text class="field" x="12" y="122">+ totalPrice: Float</text><text class="field" x="12" y="143">+ status: OrderStatus</text><text class="field" x="12" y="164">+ paymentMethod: PaymentMethod</text><text class="field" x="12" y="185">+ deliveryAddress: String</text>
+  </g>
+  <!-- Rider -->
+  <g transform="translate(770 105)"><rect class="box" width="300" height="190"/><line class="divider" x1="0" y1="36" x2="300" y2="36"/>
+    <text class="class-title" x="150" y="25" text-anchor="middle">Rider</text>
+    <text class="field" x="12" y="59">+ id: String {PK}</text><text class="field" x="12" y="80">+ name: String</text><text class="field" x="12" y="101">+ phone: String?</text><text class="field" x="12" y="122">+ vehicle: String?</text><text class="field" x="12" y="143">+ isActive: Boolean</text><text class="field" x="12" y="164">+ createdAt: DateTime</text>
+  </g>
+  <!-- ReturnRequest -->
+  <g transform="translate(1070 105)"><rect class="box" width="360" height="145"/><line class="divider" x1="0" y1="36" x2="360" y2="36"/>
+    <text class="class-title" x="180" y="25" text-anchor="middle">ReturnRequest</text>
+    <text class="field" x="12" y="59">+ id: String {PK}</text><text class="field" x="12" y="80">+ orderId: String {FK, unique}</text><text class="field" x="12" y="101">+ reason: String</text><text class="field" x="12" y="122">+ status: RequestStatus</text>
+  </g>
+  <!-- Restaurant -->
+  <g transform="translate(55 315)"><rect class="box" width="300" height="165"/><line class="divider" x1="0" y1="36" x2="300" y2="36"/>
+    <text class="class-title" x="150" y="25" text-anchor="middle">Restaurant</text>
+    <text class="field" x="12" y="59">+ id: String {PK}</text><text class="field" x="12" y="80">+ name: String</text><text class="field" x="12" y="101">+ description: String?</text><text class="field" x="12" y="122">+ status: RestaurantStatus</text><text class="field" x="12" y="143">+ rating: Float</text><text class="field" x="12" y="164">+ deliveryTime: String?</text>
+  </g>
+  <!-- FoodItem -->
+  <g transform="translate(470 315)"><rect class="box" width="300" height="165"/><line class="divider" x1="0" y1="36" x2="300" y2="36"/>
+    <text class="class-title" x="150" y="25" text-anchor="middle">FoodItem</text>
+    <text class="field" x="12" y="59">+ id: String {PK}</text><text class="field" x="12" y="80">+ restaurantId: String {FK}</text><text class="field" x="12" y="101">+ name: String</text><text class="field" x="12" y="122">+ price: Float</text><text class="field" x="12" y="143">+ isAvailable: Boolean</text><text class="field" x="12" y="164">+ quantity: Int</text>
+  </g>
+  <!-- OrderItem -->
+  <g transform="translate(770 315)"><rect class="box" width="300" height="165"/><line class="divider" x1="0" y1="36" x2="300" y2="36"/>
+    <text class="class-title" x="150" y="25" text-anchor="middle">OrderItem</text>
+    <text class="field" x="12" y="59">+ id: String {PK}</text><text class="field" x="12" y="80">+ orderId: String {FK}</text><text class="field" x="12" y="101">+ foodItemId: String {FK}</text><text class="field" x="12" y="122">+ quantity: Int</text><text class="field" x="12" y="143">+ price: Float</text>
+  </g>
+  <!-- Review -->
+  <g transform="translate(1070 315)"><rect class="box" width="360" height="190"/><line class="divider" x1="0" y1="36" x2="360" y2="36"/>
+    <text class="class-title" x="180" y="25" text-anchor="middle">Review</text>
+    <text class="field" x="12" y="59">+ id: String {PK}</text><text class="field" x="12" y="80">+ userId: String {FK}</text><text class="field" x="12" y="101">+ restaurantId: String {FK}</text><text class="field" x="12" y="122">+ foodItemId: String? {FK}</text><text class="field" x="12" y="143">+ type: ReviewTargetType</text><text class="field" x="12" y="164">+ rating: Int</text><text class="field" x="12" y="185">+ comment: String?</text>
+  </g>
+  <!-- Offer -->
+  <g transform="translate(55 840)"><rect class="box" width="360" height="165"/><line class="divider" x1="0" y1="36" x2="360" y2="36"/>
+    <text class="class-title" x="180" y="25" text-anchor="middle">Offer</text>
+    <text class="field" x="12" y="59">+ id: String {PK}</text><text class="field" x="12" y="80">+ title: String</text><text class="field" x="12" y="101">+ discountPercentage: Float</text><text class="field" x="12" y="122">+ foodItemId: String? (optional link)</text><text class="field" x="12" y="143">+ restaurantId: String? (optional link)</text><text class="field" x="12" y="164">+ isActive: Boolean</text>
+  </g>
+  <!-- Legend and enum note -->
+  <g transform="translate(470 840)"><rect class="box" width="960" height="165"/><line class="divider" x1="0" y1="36" x2="960" y2="36"/>
+    <text class="class-title" x="480" y="25" text-anchor="middle">Diagram Notes</text>
+    <text class="note" x="20" y="65">PK = primary key; FK = foreign key; ? = optional field.</text>
+    <text class="note" x="20" y="92">Multiplicity labels show how many records may participate in each relationship.</text>
+    <text class="note" x="20" y="119">Enums in the schema: Role, OrderStatus, PaymentMethod, RequestStatus, ReviewTargetType, RestaurantStatus.</text>
+    <text class="note" x="20" y="146">Offer’s foodItemId and restaurantId are optional IDs in the schema; no Prisma relations are defined for them.</text>
+  </g>
+  <text x="750" y="1080" text-anchor="middle" class="subtitle">Food Delivery System | UML Class Diagram</text>
+</svg>
